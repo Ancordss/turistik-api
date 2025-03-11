@@ -1,0 +1,46 @@
+[project]
+name = "turistik-api"
+version = "0.1.0"
+description = "Turistik API for managing tourist programs and events"
+authors = [
+    {name = "Ancordss",email = "maradiaga.l.james@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic (>=1.14.1,<2.0.0)",
+    "dotenv (>=0.9.9,<0.10.0)",
+    "uvicorn (>=0.34.0,<0.35.0)",
+    "fastapi (>=0.115.8,<0.116.0)",
+    "pydantic-settings (>=2.8.0,<3.0.0)",
+    "python-jose (>=3.4.0,<4.0.0)",
+    "pydantic[email] (>=2.10.6,<3.0.0)",
+    "passlib (>=1.7.4,<2.0.0)",
+    "python-multipart (>=0.0.20,<0.0.21)",
+    "bcrypt (>=4.2.1,<5.0.0)",
+    "oracledb (>=2.0.0,<3.0.0)",
+    "cx_Oracle (>=8.3.0,<9.0.0)",
+]
+
+[tool.poetry.dependencies]
+python = "^3.13"
+sqlalchemy = "^2.0.23"
+python-dotenv = "^1.0.0"
+pydantic = "^2.5.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.3"
+black = "^23.11.0"
+isort = "^5.12.0"
+flake8 = "^6.1.0"
+taskipy = "^1.12.2"
+
+[tool.taskipy.tasks]
+run = "poetry run uvicorn turistik_api.main:app --reload"
+migrate = "poetry run alembic upgrade head"
+create-migration = "poetry run alembic revision --autogenerate -m 'tables'"
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
