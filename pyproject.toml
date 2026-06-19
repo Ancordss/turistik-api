@@ -25,7 +25,7 @@ dependencies = [
 [tool.poetry.dependencies]
 python = "^3.13"
 sqlalchemy = "^2.0.23"
-python-dotenv = "^1.0.0"
+python-dotenv = "^1.2.2"
 pydantic = "^2.5.1"
 
 [tool.poetry.group.dev.dependencies]
